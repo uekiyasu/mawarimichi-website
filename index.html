@@ -3,509 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>まわりみち | MAWARIMICHI - Music, Video, Apps & Digital Solutions</title>
-<meta name="description" content="まわりみちは、音楽制作・映像制作・アプリ開発・デジタルソリューションを提供する東京拠点のクリエイティブスタジオです。">
+<title>まわりみち | MAWARIMICHI</title>
+<meta name="description" content="まわりみちが、いちばんの近道かもしれない。日々の小さなきっかけになるプロダクトを作っています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Layout: left-aligned text on pale grey paper, black type only; spacing from DESIGN.md (multiples of 8) */
   :root {
-    --ink: #1a1a2e;
-    --paper: #fafaf7;
-    --accent: #2d6a4f;
-    --accent-light: #40916c;
-    --muted: #6b7280;
-    --border: #e5e5e0;
-    --radius: 8px;
+    --paper: #f3f3f1;
+    --ink: #141414;
+    --sub: #6a6a66;
+    --line: #d9d9d4;
+    --ja: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    --latin: 'Public Sans', 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+    --side: max(24px, 6vw);
+    color-scheme: light;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+    font-family: var(--latin);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.06em;
     color: var(--ink);
     background: var(--paper);
-    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt" 0;
+  }
+  a { color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .wrap {
+    padding-left: max(var(--side), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--side), env(safe-area-inset-right, 0px));
   }
 
-  /* ── Navigation ── */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background: rgba(250,250,247,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    z-index: 100;
-    padding: 0 2rem;
-  }
-
-  nav .nav-inner {
-    max-width: 960px;
-    margin: 0 auto;
+  /* Header */
+  .site-head .wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    gap: 16px;
+    padding-block: 32px;
   }
-
-  nav .logo {
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-
-  nav .logo span {
-    font-weight: 300;
-    color: var(--muted);
-    font-size: 0.8rem;
-    margin-left: 0.5rem;
-  }
-
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 2rem;
-  }
-
-  nav ul li a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: color 0.2s;
-    letter-spacing: 0.02em;
-  }
-
-  nav ul li a:hover { color: var(--accent); }
-
+  .brand { font-size: 17px; font-weight: 500; text-decoration: none; letter-spacing: 0.12em; }
+  .site-head nav { display: flex; align-items: center; gap: 32px; font-size: 14px; }
+  .site-head nav a { text-decoration: none; }
+  .site-head nav a:hover { text-decoration: underline; }
   .lang-toggle {
-    font-size: 0.75rem;
-    color: var(--muted);
-    cursor: pointer;
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: transparent;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-
-  .lang-toggle:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* ── Hero ── */
-  .hero {
-    padding: 140px 2rem 80px;
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.02em;
-  }
-
-  .hero h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
-
-  .hero p {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 600px;
-    line-height: 1.9;
-  }
-
-  .divider {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .divider hr {
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--ink);
+    background: none;
     border: none;
-    border-top: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 
-  /* ── Sections ── */
-  section {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 60px 2rem;
-  }
-
-  section h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-  }
-
-  section h2 + .section-sub {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 2.5rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  /* Hero */
+  .hero .wrap { padding-block: 64px 128px; }
+  .hero p, .belief, .reading dd { word-break: auto-phrase; }
+  .hero h1 {
+    font-size: clamp(28px, 4.4vw, 48px);
     font-weight: 500;
-  }
-
-  /* ── Services Grid ── */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .service-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-
-  .service-card:hover {
-    border-color: var(--accent-light);
-    box-shadow: 0 4px 20px rgba(45,106,79,0.08);
-  }
-
-  .service-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--accent);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.2rem;
-    color: white;
-    font-size: 1.2rem;
-  }
-
-  .service-card h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-  }
-
-  .service-card p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ── About ── */
-  .about-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    line-height: 1.9;
-  }
-
-  .info-list {
-    list-style: none;
-  }
-
-  .info-list li {
-    border-bottom: 1px solid var(--border);
-    padding: 0.8rem 0;
-    display: flex;
-    gap: 1rem;
-  }
-
-  .info-list .info-label {
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--muted);
-    min-width: 80px;
-    flex-shrink: 0;
-  }
-
-  .info-list .info-value {
-    font-size: 0.9rem;
-    word-break: break-all;
-  }
-
-  .info-list .info-value a {
-    color: var(--accent);
-  }
-
-  /* ── Contact ── */
-  .contact-box {
-    background: var(--ink);
-    color: white;
-    border-radius: var(--radius);
-    padding: 3rem;
-    text-align: center;
-  }
-
-  .contact-box h2 {
-    color: white;
-    margin-bottom: 1rem;
-  }
-
-  .contact-box p {
-    color: rgba(255,255,255,0.7);
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-email {
-    display: inline-block;
-    color: white;
-    font-size: 1.1rem;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.3);
-    padding: 0.8rem 2rem;
-    border-radius: var(--radius);
-    transition: all 0.3s;
-    letter-spacing: 0.02em;
-  }
-
-  .contact-email:hover {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.6);
-  }
-
-  /* ── Privacy ── */
-  .privacy-section {
-    padding-bottom: 40px;
-  }
-
-  .privacy-section p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
     line-height: 1.8;
+    letter-spacing: 0.08em;
+  }
+  .hero p { margin-top: 64px; max-width: 35em; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 32em) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .hero-art { width: 100%; height: auto; }
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+    .hero-art { max-width: 640px; }
   }
 
-  .privacy-section h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 1.5rem 0 0.5rem;
+  /* Blocks */
+  .block .wrap { padding-block: 0 160px; }
+  .block h2 { font-size: 20px; font-weight: 500; margin-bottom: 48px; }
+
+  /* Philosophy */
+  .readings { display: grid; gap: 64px; }
+  .reading { display: grid; grid-template-columns: 14em minmax(0, 35em); gap: 32px; }
+  .reading dt { font-size: 24px; font-weight: 500; line-height: 1.6; }
+  .reading dt small { display: block; font-size: 13px; font-weight: 400; color: var(--sub); margin-top: 8px; letter-spacing: 0.08em; }
+  .reading dd strong { display: block; font-weight: 500; margin-bottom: 8px; }
+  .belief {
+    margin-top: 96px;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: 0.08em;
   }
 
-  /* ── Footer ── */
-  footer {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-  }
+  /* Products */
+  .product { display: grid; grid-template-columns: 96px minmax(0, 35em); gap: 32px; align-items: start; }
+  .product img { width: 96px; height: 96px; border-radius: 22px; display: block; }
+  .product h3 { font-size: 24px; font-weight: 500; line-height: 1.4; }
+  .product .meta { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
+  .product p.copy b { font-weight: 500; display: block; }
+  .store-link { display: inline-block; margin-top: 24px; font-size: 15px; }
 
-  /* ── Responsive ── */
-  @media (max-width: 768px) {
-    nav ul { display: none; }
+  /* Work */
+  .work-lead { max-width: 35em; margin-bottom: 64px; }
+  .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 24em)); gap: 48px 64px; }
+  .scope h3 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+  .scope p { font-size: 15px; line-height: 1.9; }
+  .mail-line { margin-top: 96px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+  .mail-line > span { font-size: 15px; }
+  .mail-line a { font-size: clamp(20px, 2.4vw, 28px); font-weight: 400; letter-spacing: 0.04em; }
 
-    .about-content {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
+  /* Info */
+  .info { display: grid; grid-template-columns: 8em minmax(0, 35em); gap: 16px 32px; font-size: 15px; }
+  .info dt { color: var(--sub); }
+  .info dd { word-break: break-word; }
 
-    .hero { padding: 120px 1.5rem 60px; }
-    section { padding: 40px 1.5rem; }
-    .contact-box { padding: 2rem; }
-  }
+  /* Privacy */
+  .privacy-section .wrap { padding-block: 96px 64px; border-top: 1px solid var(--line); }
+  .privacy-section h2 { font-size: 17px; font-weight: 500; margin-bottom: 32px; }
+  .privacy-section .section-sub { display: none; }
+  .privacy-section h3 { font-size: 14px; font-weight: 500; margin: 24px 0 8px; }
+  .privacy-section p { font-size: 13px; line-height: 1.9; color: var(--sub); max-width: 48em; margin-bottom: 8px; }
 
-  /* ── Lang toggle ── */
+  footer .wrap { padding-block: 32px 48px; font-size: 13px; color: var(--sub); }
+
+  /* Language toggle */
   .en { display: none; }
   body.lang-en .ja { display: none; }
   body.lang-en .en { display: block; }
+  body.lang-en .reading.en, body.lang-en .scope.en, body.lang-en .info.en { display: grid; }
+  .en-inline { display: none; }
   body.lang-en .en-inline { display: inline; }
   body.lang-en .ja-inline { display: none; }
-  body:not(.lang-en) .en-inline { display: none; }
-  body:not(.lang-en) .ja-inline { display: inline; }
 
-  /* service cards inside grid - override display */
-  .services-grid .service-card.en { display: none; }
-  body.lang-en .services-grid .service-card.ja { display: none; }
-  body.lang-en .services-grid .service-card.en { display: block; }
-
-  .about-content .en { display: none; }
-  body.lang-en .about-content .ja { display: none; }
-  body.lang-en .about-content .en { display: block; }
+  /* Narrow screens */
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .site-head nav a { display: none; }
+    .hero .wrap { padding-block: 48px 96px; }
+    .hero p { margin-top: 48px; font-size: 14px; text-wrap: pretty; }
+    .block .wrap { padding-block: 0 96px; }
+    .reading, .product, .info { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .scope { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .belief { margin-top: 64px; }
+    .mail-line { margin-top: 64px; }
+    .info dd { margin-bottom: 8px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- Navigation -->
-<nav>
-  <div class="nav-inner">
-    <div class="logo">MAWARIMICHI <span class="ja-inline">まわりみち</span></div>
-    <ul>
-      <li><a href="#services" class="ja-inline">事業内容</a><a href="#services" class="en-inline">Services</a></li>
-      <li><a href="#about" class="ja-inline">会社概要</a><a href="#about" class="en-inline">About</a></li>
-      <li><a href="#contact" class="ja-inline">お問い合わせ</a><a href="#contact" class="en-inline">Contact</a></li>
-      <li><a href="#privacy" class="ja-inline">プライバシー</a><a href="#privacy" class="en-inline">Privacy</a></li>
-    </ul>
-    <button class="lang-toggle" onclick="toggleLang()">
-      <span class="ja-inline">EN</span>
-      <span class="en-inline">日本語</span>
-    </button>
-  </div>
-</nav>
-
-<!-- Hero -->
-<header class="hero">
-  <div class="ja">
-    <h1>クリエイティブと<br>テクノロジーの<em>交差点</em></h1>
-    <p>まわりみちは、音楽制作・映像制作・アプリ開発・デジタルソリューションを手がける東京拠点のクリエイティブスタジオです。最短距離だけでは見えないものがある。あなたのアイデアに思いもよらない道を、一緒に見つけます。</p>
-  </div>
-  <div class="en">
-    <h1>Where Creativity<br>Meets <em>Technology</em></h1>
-    <p>MAWARIMICHI is a Tokyo-based creative studio specializing in music production, video creation, app development, and digital solutions. Not everything is found on the shortest route. Let's discover unexpected paths for your ideas — together.</p>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">まわりみち</a>
+    <nav>
+      <a href="#philosophy"><span class="ja-inline">まわりみちとは</span><span class="en-inline">About</span></a>
+      <a href="#products"><span class="ja-inline">プロダクト</span><span class="en-inline">Products</span></a>
+      <a href="#work"><span class="ja-inline">お仕事のご依頼</span><span class="en-inline">Work</span></a>
+      <a href="#contact"><span class="ja-inline">お問い合わせ</span><span class="en-inline">Contact</span></a>
+      <button class="lang-toggle" onclick="toggleLang()" type="button"><span class="ja-inline">EN</span><span class="en-inline">日本語</span></button>
+    </nav>
   </div>
 </header>
 
-<div class="divider"><hr></div>
-
-<!-- Services -->
-<section id="services">
-  <h2 class="ja">事業内容</h2>
-  <h2 class="en">Services</h2>
-  <p class="section-sub ja">What We Do</p>
-  <p class="section-sub en">What We Do</p>
-
-  <div class="services-grid">
-    <!-- JA cards -->
-    <div class="service-card ja">
-      <div class="service-icon">♪</div>
-      <h3>音楽制作・演奏</h3>
-      <p>楽曲制作、編曲、レコーディング、ライブ演奏まで。アーティストとしての表現活動から、商業音楽の制作まで幅広く対応します。</p>
-    </div>
-    <div class="service-card ja">
-      <div class="service-icon">▶</div>
-      <h3>映像制作・配信</h3>
-      <p>動画コンテンツの企画・撮影・編集・配信。ミュージックビデオ、プロモーション映像、オンライン配信コンテンツを制作します。</p>
-    </div>
-    <div class="service-card ja">
-      <div class="service-icon">📱</div>
-      <h3>アプリ・Webサービス開発</h3>
-      <p>スマートフォンアプリおよびWebサービスの企画・設計・開発。iOS / Android対応のモバイルアプリを中心に、ユーザーの課題を解決するプロダクトを提供します。</p>
-    </div>
-    <div class="service-card ja">
-      <div class="service-icon">🛒</div>
-      <h3>デジタルコマース</h3>
-      <p>インターネットを活用した物品販売・EC運営。デジタルコンテンツの販売からフィジカル商品の流通まで、オンラインビジネスを展開します。</p>
-    </div>
-
-    <!-- EN cards -->
-    <div class="service-card en">
-      <div class="service-icon">♪</div>
-      <h3>Music Production</h3>
-      <p>Composition, arrangement, recording, and live performance. From artistic expression to commercial music production, we cover the full spectrum.</p>
-    </div>
-    <div class="service-card en">
-      <div class="service-icon">▶</div>
-      <h3>Video Production</h3>
-      <p>Planning, filming, editing, and distribution of video content. Music videos, promotional content, and online streaming productions.</p>
-    </div>
-    <div class="service-card en">
-      <div class="service-icon">📱</div>
-      <h3>App & Web Development</h3>
-      <p>Planning, design, and development of smartphone apps and web services. We build mobile apps for iOS and Android that solve real user problems.</p>
-    </div>
-    <div class="service-card en">
-      <div class="service-icon">🛒</div>
-      <h3>Digital Commerce</h3>
-      <p>E-commerce operations and online retail. From digital content distribution to physical product sales, we build and run online businesses.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- About -->
-<section id="about">
-  <h2 class="ja">会社概要</h2>
-  <h2 class="en">About</h2>
-  <p class="section-sub ja">Company Overview</p>
-  <p class="section-sub en">Company Overview</p>
-
-  <div class="about-content">
-    <div class="about-text ja">
-      <p>「まわりみち」── 回り道であり、周りが道であり、周りが未知。最短距離だけが正解ではなく、どこへでも行けるし、まだ見ぬ場所にこそ面白いものがある。そんな思いを社名に込めています。</p>
-      <p>音楽、映像、アプリ開発、コマース。それぞれ別の畑に見えるかもしれませんが、私たちはひとつの苗木が枯れても他の苗が育つように、多様な事業の種をまき、風のように可能性を運ぶ存在でありたいと考えています。</p>
-      <p>押し付けず、ただ在るものとして ── 私たちのプロダクトやサービスが、誰かの中で何かのきっかけになれば。東京を拠点に、日本と海外のユーザーに向けたプロダクトとサービスを展開しています。</p>
-    </div>
-    <div class="about-text en">
-      <p>"MAWARIMICHI" means detour — but it also reads as "everywhere is a path" and "the unknown is all around." We named ourselves after the belief that the scenic route is where the most meaningful things are found.</p>
-      <p>Music, video, app development, and commerce may seem like separate fields. But like seeds carried by the wind to unexpected places, each venture grows into something new. When one falls, others thrive — and even what fades nourishes the soil for what comes next.</p>
-      <p>We don't push. We simply exist, create, and let our work speak for itself — hoping it sparks something in someone, somewhere. Based in Tokyo, building for users in Japan and around the world.</p>
-    </div>
-
+<section class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <ul class="info-list">
-        <li>
-          <span class="info-label ja-inline">屋号</span><span class="info-label en-inline">Name</span>
-          <span class="info-value">まわりみち / MAWARIMICHI</span>
-        </li>
-        <li>
-          <span class="info-label ja-inline">所在地</span><span class="info-label en-inline">Location</span>
-          <span class="info-value ja-inline">東京都中央区</span><span class="info-value en-inline">Chuo-ku, Tokyo, Japan</span>
-        </li>
-        <li>
-          <span class="info-label ja-inline">代表者</span><span class="info-label en-inline">Founder</span>
-          <span class="info-value ja-inline">山岸 泰久</span><span class="info-value en-inline">Yasuhisa Yamagishi</span>
-        </li>
-        <li>
-          <span class="info-label ja-inline">事業内容</span><span class="info-label en-inline">Business</span>
-          <span class="info-value ja-inline">音楽制作・演奏、動画制作・配信、アプリ・Webサービス開発、物品販売</span>
-          <span class="info-value en-inline">Music production, video creation, app &amp; web development, e-commerce</span>
-        </li>
-        <li>
-          <span class="info-label">D-U-N-S</span>
-          <span class="info-value">698934908</span>
-        </li>
-        <li>
-          <span class="info-label ja-inline">メール</span><span class="info-label en-inline">Email</span>
-          <span class="info-value"><a href="mailto:contact@mawarimichi-inc.com">contact@mawarimichi-inc.com</a></span>
-        </li>
-      </ul>
+      <div class="ja">
+        <h1>まわりみちが、<br><span>いちばんの近道</span><br>かもしれない。</h1>
+        <p>まっすぐ進めば早く着く。<br>でも迷ったり寄り道したりすると<br>思いがけないものに出会える。<br>あとから振り返ると、その寄り道こそが<br>本当に納得できる場所への<br>いちばんの近道だったと気づくことがあります。<br>まわりみちはそう信じて<br>日々の小さなきっかけになるプロダクトを作っています。</p>
+      </div>
+      <div class="en">
+        <h1>The detour might be <span>your shortest path.</span></h1>
+        <p>Going straight gets you there sooner. But when you lose your way or wander off, you run into things you never expected. Looking back, you sometimes realize that the detour was the quickest way to a place you can truly be at peace with. MAWARIMICHI builds small products that give everyday moments a nudge, guided by that belief.</p>
+      </div>
+    </div>
+    <img class="hero-art" src="assets/detour.svg" width="500" height="190" alt="まっすぐの点線と、寄り道の途中で花や鳥や星を拾いながら同じゴールに着く線">
+  </div>
+</section>
+
+<section class="block" id="philosophy">
+  <div class="wrap">
+    <h2><span class="ja-inline">大切にしていること</span><span class="en-inline">What we value</span></h2>
+
+    <dl class="readings">
+      <div class="reading ja">
+        <dt>回り道<small>mawari-michi</small></dt>
+        <dd><strong>最短距離じゃなくていい</strong>ゴールにまっすぐ向かうことだけが正解じゃない。迷った時間も寄り道した時間も、ちゃんと自分の一部になっていく。</dd>
+      </div>
+      <div class="reading ja">
+        <dt>周りが道<small>mawari ga michi</small></dt>
+        <dd><strong>どこへでも行ける</strong>道はひとつじゃない。周りのすべてが道になりうる。決めるのも始めるのも自分自身。その一歩を、そっと後押しできるものを作る。</dd>
+      </div>
+      <div class="reading ja">
+        <dt>周りが未知<small>mawari ga michi</small></dt>
+        <dd><strong>知らない場所を楽しむ</strong>まだ見ぬ場所にこそ面白いものがある。答えを押し付けるのではなく、使った人が自分の中で何かを見つける。そのきっかけでありたい。</dd>
+      </div>
+
+      <div class="reading en">
+        <dt>回り道<small>a detour</small></dt>
+        <dd><strong>No need for the shortest route</strong>Heading straight for the goal isn't the only right answer. The time you spend hesitating or wandering becomes part of who you are.</dd>
+      </div>
+      <div class="reading en">
+        <dt>周りが道<small>every way is a path</small></dt>
+        <dd><strong>You can go anywhere</strong>There isn't just one road; everything around you can become one. Deciding and starting are up to you. We make things that gently support that first step.</dd>
+      </div>
+      <div class="reading en">
+        <dt>周りが未知<small>the unknown all around</small></dt>
+        <dd><strong>Enjoy where you've never been</strong>The most interesting things are in places you haven't been yet. We don't hand out answers. We want to be the spark that helps people find something in themselves.</dd>
+      </div>
+    </dl>
+
+    <p class="belief ja">押し付けず、ただそこに在るものとして。<br>使った人が自分の中で何かに気づく。そのための道具を作っています。</p>
+    <p class="belief en">We don't push. We make tools that simply sit there, so the people who use them can notice something in themselves.</p>
+  </div>
+</section>
+
+<section class="block" id="products">
+  <div class="wrap">
+    <h2><span class="ja-inline">プロダクト</span><span class="en-inline">Products</span></h2>
+
+    <div class="product">
+      <img src="assets/lifeflip-icon.png" alt="LifeFlipのアイコン" width="120" height="120">
+      <div>
+        <h3>LifeFlip</h3>
+        <p class="meta">iPhone ・ <span class="ja-inline">無料</span><span class="en-inline">Free</span></p>
+        <p class="copy ja"><b>迷ったら、コインに聞いてみる。</b>選択肢を入れて、コインを投げるだけのシンプルなアプリです。結果を見た瞬間に「本当はこっちがよかった」と気づくこともあります。答えはコインではなく、あなたの中にあります。</p>
+        <p class="copy en"><b>When you can't decide, ask the coin.</b> Enter your options and flip. Sometimes, the moment you see the result, you realize which one you really wanted. The answer isn't in the coin; it's in you.</p>
+        <a class="store-link" href="https://apps.apple.com/app/id6791783504" target="_blank" rel="noopener"><span class="ja-inline">App Storeで見る</span><span class="en-inline">View on the App Store</span></a>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="divider"><hr></div>
+<section class="block" id="work">
+  <div class="wrap">
+    <h2><span class="ja-inline">お仕事のご依頼</span><span class="en-inline">Work With Us</span></h2>
 
-<!-- Contact -->
-<section id="contact">
-  <div class="contact-box">
-    <h2 class="ja">お問い合わせ</h2>
-    <h2 class="en">Contact</h2>
-    <p class="ja">事業に関するご相談・ご質問は、お気軽にメールにてお問い合わせください。</p>
-    <p class="en">For inquiries about our services, please feel free to reach out via email.</p>
-    <a href="mailto:contact@mawarimichi-inc.com" class="contact-email">contact@mawarimichi-inc.com</a>
+    <p class="work-lead ja">自社プロダクトづくりを中心にしながら、以下の範囲でご依頼をお受けしています。内容やスケジュールによってはお受けできない場合もありますので、まずはメールでご相談ください。</p>
+    <p class="work-lead en">Our main focus is our own products, but we also take on commissions in the areas below. Depending on the scope and schedule we may not be able to help, so please start with an email.</p>
+
+    <div class="scope ja">
+      <div><h3>アプリ開発</h3><p>iPhoneアプリの企画・デザイン・開発から、App Storeへの申請・公開まで。</p></div>
+      <div><h3>Webサイト制作</h3><p>個人・小規模事業向けの紹介サイトやランディングページの制作。</p></div>
+      <div><h3>映像制作</h3><p>ミュージックビデオ、プロモーション映像、YouTube動画の撮影・編集。</p></div>
+      <div><h3>音楽制作</h3><p>作詞・作曲・編曲、レコーディング、ミックス・マスタリング。</p></div>
+    </div>
+    <div class="scope en">
+      <div><h3>App development</h3><p>iPhone apps from planning, design and development through App Store submission and release.</p></div>
+      <div><h3>Websites</h3><p>Introduction sites and landing pages for individuals and small businesses.</p></div>
+      <div><h3>Video</h3><p>Filming and editing music videos, promotional videos and YouTube content.</p></div>
+      <div><h3>Music</h3><p>Songwriting, arrangement, recording, mixing and mastering.</p></div>
+    </div>
+
+    <div class="mail-line" id="contact">
+      <span><span class="ja-inline">ご依頼・お問い合わせ</span><span class="en-inline">Commissions and inquiries</span></span>
+      <a href="mailto:contact@mawarimichi-inc.com">contact@mawarimichi-inc.com</a>
+    </div>
   </div>
 </section>
 
-<div class="divider"><hr></div>
+<section class="block" id="about">
+  <div class="wrap">
+    <h2><span class="ja-inline">概要</span><span class="en-inline">About</span></h2>
+    <dl class="info ja">
+      <dt>屋号</dt><dd>まわりみち / MAWARIMICHI</dd>
+      <dt>所在地</dt><dd>東京都中央区</dd>
+      <dt>事業内容</dt><dd>アプリ・Webサービスの開発、映像制作・配信、音楽制作・演奏、物品販売</dd>
+      <dt>D-U-N-S</dt><dd>698934908</dd>
+      <dt>メール</dt><dd>contact@mawarimichi-inc.com</dd>
+    </dl>
+    <dl class="info en">
+      <dt>Name</dt><dd>まわりみち / MAWARIMICHI</dd>
+      <dt>Location</dt><dd>Chuo-ku, Tokyo, Japan</dd>
+      <dt>Business</dt><dd>App and web development, video production, music production, e-commerce</dd>
+      <dt>D-U-N-S</dt><dd>698934908</dd>
+      <dt>Email</dt><dd>contact@mawarimichi-inc.com</dd>
+    </dl>
+  </div>
+</section>
 
 <!-- Privacy Policy -->
 <section id="privacy" class="privacy-section">
+<div class="wrap">
   <h2 class="ja">プライバシーポリシー</h2>
   <h2 class="en">Privacy Policy</h2>
   <p class="section-sub ja">Privacy Policy</p>
@@ -576,16 +361,17 @@
 
     <p style="margin-top: 2rem; font-size: 0.8rem;">Last updated: August 11, 2026</p>
   </div>
+</div>
 </section>
 
-<!-- Footer -->
 <footer>
-  <p>&copy; 2026 まわりみち / MAWARIMICHI. All rights reserved.</p>
+  <div class="wrap">&copy; 2026 まわりみち / MAWARIMICHI ・ <a href="#privacy"><span class="ja-inline">プライバシーポリシー</span><span class="en-inline">Privacy Policy</span></a></div>
 </footer>
 
 <script>
 function toggleLang() {
   document.body.classList.toggle('lang-en');
+  document.documentElement.lang = document.body.classList.contains('lang-en') ? 'en' : 'ja';
 }
 </script>
 
